@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supervisor & Manager Guide — Planaria People System</title>
+<style>
+:root{
+  --canvas:#f7f7f8;--card:#fff;--ink:#17191d;--muted:#6b7280;--line:#e6e8eb;
+  --kpi:#4f46e5;--kpi-soft:#eef0fe;
+  --peer:#0d9488;--peer-soft:#e6f5f3;
+  --pip:#b45309;--pip-soft:#fdf3e8;
+  --lo:#e0603b;--mid:#e3a008;--mid-ink:#b45309;--hi:#2f9e7e;
+  --flag:#c4381d;
+}
+@media (prefers-color-scheme: dark){
+  :root{--canvas:#111214;--card:#1a1b1e;--ink:#eef0f2;--muted:#9aa1ab;--line:#2b2d31;
+    --kpi-soft:#20213a;--peer-soft:#122726;--pip-soft:#2a1f14;}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font-family:Inter,-apple-system,"Segoe UI",Roboto,system-ui,sans-serif;font-size:15.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+
+/* ===== masthead ===== */
+.masthead{padding:2.6rem 0 2rem;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;margin-bottom:1.4rem}
+.brand img{height:30px;width:auto;display:block}
+.brand .lg-w{display:none}
+@media (prefers-color-scheme: dark){.brand .lg-b{display:none}.brand .lg-w{display:block}}
+.eyebrow{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--kpi)}
+.masthead h1{margin:.5rem 0 .6rem;font-size:30px;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.masthead p.lede{margin:0;color:var(--muted);font-size:15.5px;max-width:64ch}
+.badges{display:flex;gap:22px;margin-top:1.4rem;flex-wrap:wrap}
+.badges .b .k{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:2px}
+.badges .b .v{font-size:13.5px;font-weight:650}
+
+/* ===== nav ===== */
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--canvas) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:3px;overflow-x:auto;padding:10px 20px}
+.nav a{flex:0 0 auto;font-size:12.5px;font-weight:650;color:var(--muted);text-decoration:none;padding:7px 11px;border-radius:99px;white-space:nowrap}
+.nav a:hover{color:var(--ink);background:var(--card)}
+
+/* ===== flow strip ===== */
+
+/* ===== toc ===== */
+.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:1.6rem 0 2.6rem}
+.toc .k{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:10px}
+.toc ol{margin:0;padding-left:20px;columns:2;column-gap:28px}
+.toc li{margin:5px 0;font-size:13.5px}
+.toc a{text-decoration:none;font-weight:600}
+.toc a:hover{text-decoration:underline}
+@media(max-width:640px){.toc ol{columns:1}}
+
+/* ===== step sections ===== */
+section.tool{margin:0 0 2.4rem;padding-bottom:2.4rem;border-bottom:1px solid var(--line);scroll-margin-top:60px}
+section.tool:last-of-type{border-bottom:none;padding-bottom:0}
+.tool-head{display:flex;align-items:baseline;gap:10px;margin-bottom:.3rem}
+.tool-head .num{width:26px;height:26px;border-radius:50%;background:var(--accent-soft,var(--kpi-soft));color:var(--accent,var(--kpi));font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.tool-head h2{margin:0;font-size:21px;font-weight:800;letter-spacing:-.01em}
+.tool-for{color:var(--muted);font-size:13px;margin:0 0 1.2rem 36px}
+
+.card{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent,var(--line));border-radius:14px;padding:20px 22px;margin-bottom:16px}
+.card h3{margin:0 0 4px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
+.card .kicker{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:99px}
+.card .kicker.req{color:var(--flag);background:#fbeae5}
+.card .kicker.auto{color:var(--kpi);background:var(--kpi-soft)}
+.card .kicker.act{color:#8a5a00;background:#fdf3e8}
+.card .lede{color:var(--muted);font-size:13.5px;margin:2px 0 14px}
+.card ol.steps{list-style:none;margin:0 0 14px;padding:0;counter-reset:s}
+.card ol.steps li{counter-increment:s;position:relative;padding:7px 0 7px 31px;font-size:14px}
+.card ol.steps li::before{content:counter(s);position:absolute;left:0;top:7px;width:20px;height:20px;border-radius:50%;background:var(--canvas);border:1px solid var(--line);font-size:11px;font-weight:700;line-height:18px;text-align:center;color:var(--muted)}
+
+.callout{display:flex;gap:10px;align-items:flex-start;font-size:13px;border-radius:10px;padding:11px 14px;margin-top:4px}
+.callout.info{background:var(--kpi-soft);color:#2f2a8a}
+.callout.warn{background:#fdf3e8;color:#7c4a06}
+.callout.ok{background:#e6f6f0;color:#0f5c40}
+.callout b{font-weight:700}
+@media (prefers-color-scheme: dark){
+  .callout.info{background:#20213a;color:#c7c3ff}
+  .callout.warn{background:#2a1f14;color:#f0c98a}
+  .callout.ok{background:#123227;color:#8fe0bf}
+}
+
+/* ===== mockups (real HTML rebuilds of the actual portal, not raster screenshots — see note) ===== */
+.shot{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:14px 0;background:#fff;color:#17191d}
+.shot-inner{padding:18px 20px}
+.shot-cap{font-size:12px;color:var(--muted);padding:9px 14px;border-top:1px solid var(--line);background:var(--canvas);font-style:italic}
+.hl{position:relative;outline:2.5px solid var(--flag);outline-offset:3px;border-radius:8px;box-shadow:0 0 0 5px rgba(196,56,29,.13)}
+.hl::before{content:attr(data-n);position:absolute;top:-12px;left:-12px;width:23px;height:23px;border-radius:50%;background:var(--flag);color:#fff;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.3);z-index:3}
+.pin-note{position:relative;padding-left:26px;font-size:12.5px;color:var(--muted);margin-top:10px}
+.pin-note b{color:var(--ink)}
+.pin-note .n{position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:50%;background:var(--flag);color:#fff;font-size:10px;font-weight:800;line-height:18px;text-align:center}
+
+/* mini replica of links_admin.html's own component styles, kept 1:1 with the real CSS */
+.mock-btn{padding:8px 14px;border-radius:8px;font:inherit;font-weight:650;font-size:13px;cursor:default;border:1px solid #e6e8eb;background:#fff;color:#17191d;display:inline-block}
+.mock-btn.primary{background:#0d9488;color:#fff;border-color:#0d9488}
+.mock-btn.kpi{background:#4f46e5;color:#fff;border-color:#4f46e5}
+.mock-btn.pip{background:#b45309;color:#fff;border-color:#b45309}
+.mock-f{font-size:13px}
+.mock-f label{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:#6b7280;font-weight:700;margin-bottom:5px}
+.mock-f select,.mock-f input{padding:8px 9px;border:1px solid #e6e8eb;border-radius:8px;font:inherit;background:#fff;color:#17191d;font-size:13px}
+.mock-table{width:100%;border-collapse:collapse;font-size:13px}
+.mock-table th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;font-weight:700;padding:8px 10px;border-bottom:1px solid #e6e8eb}
+.mock-table td{padding:9px 10px;border-bottom:1px solid #f1f2f4;vertical-align:middle;color:#17191d}
+.mock-row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.mock-status{display:inline-flex;align-items:center;gap:5px;font-weight:650;font-size:11.5px;padding:3px 9px;border-radius:99px}
+.mock-status.done{background:#e6f6f0;color:#2f9e7e}
+.mock-status.pending{background:#f4f5f7;color:#6b7280}
+
+/* ===== ClickUp text-only steps ===== */
+.txtsteps{list-style:none;margin:0;padding:0;counter-reset:t}
+.txtsteps li{counter-increment:t;position:relative;padding:12px 0 12px 37px;border-top:1px solid var(--line)}
+.txtsteps li:first-child{border-top:0}
+.txtsteps li::before{content:counter(t);position:absolute;left:0;top:12px;width:24px;height:24px;border-radius:50%;background:var(--pip-soft);color:var(--pip);font-weight:800;font-size:12px;line-height:24px;text-align:center}
+.txtsteps .body b{font-weight:700}
+
+/* ===== samples grid ===== */
+.samples{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:700px){.samples{grid-template-columns:1fr}}
+.sample-card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:border-color .15s}
+.sample-card:hover{border-color:var(--kpi)}
+.sample-card .dot{width:9px;height:9px;border-radius:50%;margin-bottom:10px}
+.sample-card h3{margin:0 0 4px;font-size:14.5px}
+.sample-card p{margin:0;font-size:12.5px;color:var(--muted)}
+.sample-card .go{margin-top:10px;font-size:12px;font-weight:700}
+
+/* ===== cheat sheet ===== */
+.cheat{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cheat th{text-align:left;background:var(--canvas);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:10px 14px;border-bottom:1px solid var(--line)}
+.cheat td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.cheat tr:last-child td{border-bottom:none}
+.cheat .arr{color:var(--muted);margin:0 6px}
+
+.faq{border-top:1px solid var(--line);padding-top:6px}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{cursor:pointer;font-weight:650;font-size:14.5px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--muted);font-weight:400;font-size:18px}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:10px 0 0;color:var(--muted);font-size:13.5px}
+
+.methodnote{margin-top:2.2rem;padding:16px 20px;border-radius:12px;background:var(--card);border:1px dashed var(--line);font-size:12.5px;color:var(--muted);line-height:1.6}
+footer{padding:2.4rem 0 3rem;color:var(--muted);font-size:12.5px;text-align:center}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <a href="#s1">1 · KPI links</a>
+  <a href="#s2">2 · Score &amp; file</a>
+  <a href="#s3">3 · Peer setup</a>
+  <a href="#s4">4 · PIP cases</a>
+  <a href="#s5">5 · Removing a case</a>
+  <a href="#s6">6 · Inside ClickUp</a>
+  <a href="#samples">Sample forms</a>
+  <a href="#cheat">Cheat sheet</a>
+  <a href="#faq">FAQ</a>
+</div></nav>
+
+<div class="wrap">
+  <header class="masthead">
+    <div class="brand"><img class="lg-b" src="assets/logo-full-black.png" alt="Planaria Studio"><img class="lg-w" src="assets/logo-full-white.png" alt="Planaria Studio"></div>
+    <div class="eyebrow">📋 Supervisor &amp; Manager Handbook</div>
+    <h1>People System — Portal Guide</h1>
+    <p class="lede">This portal is where every KPI, Peer Appraisal, and PIP task starts. Step-by-step instructions for handing out links, scoring, tracking, and removing cases — from opening the page to what shows up in ClickUp.</p>
+    <div class="badges">
+      <div class="b"><div class="k">Audience</div><div class="v">Supervisors · Managers</div></div>
+      <div class="b"><div class="k">Covers</div><div class="v">Admin Portal · ClickUp</div></div>
+      <div class="b"><div class="k">Instruments</div><div class="v">KPI · Peer · PIP</div></div>
+    </div>
+  </header>
+
+  <div class="toc">
+    <div class="k">Table of contents</div>
+    <ol>
+      <li><a href="#s1">Hand out KPI links &amp; create ClickUp tasks</a></li>
+      <li><a href="#s2">Track and score KPI cases</a></li>
+      <li><a href="#s3">Set up Peer Appraisal assignments</a></li>
+      <li><a href="#s4">Create and manage PIP cases</a></li>
+      <li><a href="#s5">Removing a case (cascade delete)</a></li>
+      <li><a href="#s6">What happens in ClickUp</a></li>
+      <li><a href="#samples">Sample filled forms</a></li>
+      <li><a href="#cheat">Quick reference cheat sheet</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ol>
+  </div>
+
+  <!-- ============ STEP 1 ============ -->
+  <section class="tool" id="s1" style="--accent:#4f46e5;--accent-soft:#eef0fe">
+    <div class="tool-head"><div class="num">1</div><h2>Hand out KPI links &amp; create ClickUp tasks</h2></div>
+    <p class="tool-for">Portal · Personal links table</p>
+
+    <div class="card">
+      <h3>Open the portal <span class="kicker req">Required</span></h3>
+      <p class="lede">The admin portal isn't linked from anywhere — it's unlisted, and the URL itself is the access control. Bookmark it.</p>
+      <ol class="steps">
+        <li>Open <b>links_admin.html</b> — every roster name loads automatically with their personal KPI link already generated.</li>
+        <li>Each link is reusable forever for that person's self-review — opening it locks the form to just them.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3>Add their task in ClickUp <span class="kicker act">Action required</span></h3>
+      <p class="lede">Pick the quarter first (in the Case tracker below this table), then create the task — it's scoped to whichever quarter is selected.</p>
+      <div class="shot">
+        <div class="shot-inner">
+          <table class="mock-table">
+            <thead><tr><th>Name</th><th style="min-width:230px">KPI self-review link</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><b>Jamie Rivera</b></td><td><span style="color:#374151;font-size:11.5px">…/kpi_scorecard.html?e=8f2a…</span></td>
+                <td><span class="mock-btn hl" data-n="1">Add task in ClickUp</span></td></tr>
+              <tr><td><b>Morgan Alvarez</b></td><td><span style="color:#374151;font-size:11.5px">…/kpi_scorecard.html?e=c91d…</span></td>
+                <td><span class="mock-btn kpi">Add task in ClickUp</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="shot-cap">Personal links table — every active roster name, one row each</div>
+      </div>
+      <div class="pin-note"><div class="n">1</div>Click once per person, per quarter. A real ClickUp task appears in their <b>To&#8209;do</b> list with the link attached — this is the only place that link is ever discoverable, nobody sees it unless they open the task.</div>
+      <div class="callout ok" style="margin-top:12px"><b>Clicking again is safe.</b> If a task already exists for that person + quarter, the button reuses it instead of creating a duplicate case.</div>
+    </div>
+  </section>
+
+  <!-- ============ STEP 2 ============ -->
+  <section class="tool" id="s2" style="--accent:#4f46e5;--accent-soft:#eef0fe">
+    <div class="tool-head"><div class="num">2</div><h2>Track and score KPI cases</h2></div>
+    <p class="tool-for">Portal · Case tracker, then kpi_scorecard.html</p>
+
+    <div class="card">
+      <h3>Watch the case tracker</h3>
+      <p class="lede">Pick a quarter to see every case for it. Nothing to fill in here — it reflects what's actually been saved.</p>
+      <div class="shot">
+        <div class="shot-inner">
+          <div class="mock-row mock-f" style="margin-bottom:14px">
+            <div><label>Quarter</label><span class="mock-btn hl" data-n="1" style="padding:8px 12px">Q3&nbsp;&nbsp;▾</span></div>
+            <div><label>Year</label><span class="mock-btn" style="padding:8px 12px">2026</span></div>
+          </div>
+          <table class="mock-table">
+            <thead><tr><th>Editor</th><th>Level</th><th>Self-review</th><th>Supervisor</th><th>Official KPI</th></tr></thead>
+            <tbody>
+              <tr><td><b>Jamie Rivera</b></td><td>Senior</td><td><span class="mock-status done">✓ Locked</span></td><td><span class="mock-status pending">1 of 2</span></td><td>—</td></tr>
+              <tr><td><b>Morgan Alvarez</b></td><td>Associate</td><td><span class="mock-status pending">Not started</span></td><td><span class="mock-status pending">—</span></td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="shot-cap">KPI Case tracker — filtered to the selected quarter</div>
+      </div>
+      <div class="pin-note"><div class="n">1</div>Switching the quarter here also re-scopes which cases show, and is remembered when you next hit "Add task in ClickUp" above.</div>
+    </div>
+
+    <div class="card">
+      <h3>Score it as a supervisor <span class="kicker act">Action required</span></h3>
+      <p class="lede">Open the same case link the editor used (or click through from the ClickUp task) — the form recognizes you as staff once you switch roles on it.</p>
+      <ol class="steps">
+        <li>On the form, choose <b>I'm a supervisor</b> and enter the supervisor password.</li>
+        <li>Pick the editor and quarter. The case only loads once the editor has <b>locked</b> their self-review — otherwise you'll see a wait notice.</li>
+        <li>Rate each metric independently — you won't see other supervisors' scores until you submit yours.</li>
+        <li>Submit. Up to <b>3 supervisors</b> can score the same case; the official score is the mean of everyone who submitted.</li>
+        <li>Any one supervisor can then <b>file to ClickUp</b> — this produces the final result card (see the sample under "Sample filled forms" below) and attaches it as a PDF to the person's KPI task.</li>
+      </ol>
+      <div class="callout warn"><b>Password-gated on purpose</b> — so an editor can never land on the scoring screen meant for someone else, even by mistake.</div>
+    </div>
+  </section>
+
+  <!-- ============ STEP 3 ============ -->
+  <section class="tool" id="s3" style="--accent:#0d9488;--accent-soft:#e6f5f3">
+    <div class="tool-head"><div class="num">3</div><h2>Set up Peer Appraisal assignments</h2></div>
+    <p class="tool-for">Portal · Rater assignments</p>
+
+    <div class="card">
+      <h3>Pick who rates whom <span class="kicker act">Action required</span></h3>
+      <p class="lede">You control the pairing every cycle — editors don't self-select who they rate.</p>
+      <div class="shot">
+        <div class="shot-inner">
+          <div class="mock-row mock-f">
+            <div><label>Cycle</label><span class="mock-btn" style="padding:8px 12px">Q3&nbsp;&nbsp;▾</span> <span class="mock-btn" style="padding:8px 12px;margin-left:4px">2026</span></div>
+            <div><label>Rater</label><span class="mock-btn" style="padding:8px 12px">Jamie Rivera ▾</span></div>
+            <div><label>Rates</label><span class="mock-btn" style="padding:8px 12px">Morgan Alvarez ▾</span></div>
+            <div><span class="mock-btn primary hl" data-n="1">Add assignment</span></div>
+          </div>
+        </div>
+        <div class="shot-cap">Rater assignments — Cycle / Rater / Rates / Add assignment</div>
+      </div>
+      <div class="pin-note"><div class="n">1</div>The Rater and Rates dropdowns already exclude each other's current pick — nobody can be assigned to rate themselves.</div>
+    </div>
+
+    <div class="card">
+      <h3>Send each pairing to ClickUp <span class="kicker act">Action required</span></h3>
+      <p class="lede">Adding a pairing only records it here — same as KPI, nothing reaches ClickUp until you click the per-row button.</p>
+      <div class="shot">
+        <div class="shot-inner">
+          <table class="mock-table">
+            <thead><tr><th>Rater</th><th>Rates</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><b>Jamie Rivera</b></td><td>Morgan Alvarez</td><td><span class="mock-status pending">Pending</span></td>
+                <td><span class="mock-btn primary hl" data-n="1">Add task</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="shot-cap">Rater assignments tracker — one row, one button, one task, per pairing</div>
+      </div>
+      <div class="pin-note"><div class="n">1</div>This creates one ClickUp task in Jamie's To&#8209;do list, carrying a link that's already scoped to rating Morgan for this cycle. Jamie never sees a dropdown or picks a name — the link only does the one thing it was made for.</div>
+      <div class="callout info"><b>One pairing, one task.</b> If Jamie is also assigned to rate two other people this cycle, each of those gets its own row and its own "Add task" button — three separate ClickUp tasks, not one combined reminder.</div>
+    </div>
+
+    <div class="card">
+      <h3>What the rater sees</h3>
+      <p class="lede">A task in their To&#8209;do list, worded for exactly who they're rating. Opening it drops them straight into the rating questions — there's no dropdown to fill in first.</p>
+      <div class="callout ok"><b>Anonymous by design.</b> A pooled result only unlocks once at least two peers have rated the same person in the same cycle, so a single rating can never be traced back to its author.</div>
+    </div>
+  </section>
+
+  <!-- ============ STEP 4 ============ -->
+  <section class="tool" id="s4" style="--accent:#b45309;--accent-soft:#fdf3e8">
+    <div class="tool-head"><div class="num">4</div><h2>Create and manage PIP cases</h2></div>
+    <p class="tool-for">Portal · PIP case tracker</p>
+
+    <div class="card">
+      <h3>Open a case <span class="kicker act">Action required</span></h3>
+      <p class="lede">Unlike KPI and Peer, a PIP isn't tied to a quarter and has no personal link — it's run by whichever supervisor opens it, together with the editor.</p>
+      <div class="shot">
+        <div class="shot-inner">
+          <div class="mock-row mock-f">
+            <div><label>Editor</label><span class="mock-btn" style="padding:8px 12px">Morgan Alvarez ▾</span></div>
+            <div><span class="mock-btn pip hl" data-n="1">Create case</span></div>
+          </div>
+        </div>
+        <div class="shot-cap">PIP Case tracker — editor picker + Create case</div>
+      </div>
+      <div class="pin-note"><div class="n">1</div>This only reserves the case and opens the form — nothing appears in ClickUp until you actually save real content in it.</div>
+    </div>
+
+    <div class="card">
+      <h3>Fill it in together</h3>
+      <ol class="steps">
+        <li>Pick the severity and a start date — duration and review date fill in automatically.</li>
+        <li><b>Gaps &amp; targets:</b> each below-bar competency, with evidence, a measurable target, and what support the company provides.</li>
+        <li><b>Actions:</b> what the editor will do and what the company provides, each with a date.</li>
+        <li><b>Checkpoints:</b> dated check-ins auto-fill from the start date — log on-track status as you go.</li>
+        <li><b>Outcome:</b> the verdict (Pass / Not Met) calculates itself once scores are in — pick the matching result and write the summary, then <b>File verdict</b> to close the case for good.</li>
+      </ol>
+      <div class="callout warn"><b>Save progress</b> any time with the same case link — <b>File verdict</b> is final and only happens once.</div>
+    </div>
+  </section>
+
+  <!-- ============ STEP 5 ============ -->
+  <section class="tool" id="s5" style="--accent:#c4381d;--accent-soft:#fbeae5">
+    <div class="tool-head"><div class="num">5</div><h2>Removing a case</h2></div>
+    <p class="tool-for">Portal · Any tracker table</p>
+
+    <div class="card">
+      <h3>One button, three systems <span class="kicker act">Action required</span></h3>
+      <p class="lede">Remove is a cascade — it's built for undoing a genuine mis-entry, not archiving finished work.</p>
+      <div class="shot">
+        <div class="shot-inner">
+          <table class="mock-table">
+            <thead><tr><th>Editor</th><th>Level</th><th>Official KPI</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><b>Morgan Alvarez</b></td><td>Associate</td><td>—</td><td><span class="mock-btn hl" data-n="1" style="border-color:#f0c2b5;color:#c4381d">Remove</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="shot-cap">Every tracker (KPI, PIP, Peer assignments) has the same Remove button</div>
+      </div>
+      <div class="pin-note"><div class="n">1</div>Clicking it deletes the case from <b>Supabase</b>, deletes the matching <b>ClickUp task</b>, and deletes the matching row in the <b>Sheet mirror</b> — in that order, and it tells you plainly if any one of those three didn't go through instead of pretending it worked.</div>
+      <div class="callout warn"><b>ClickUp deletes land in the workspace trash</b> (recoverable for ~30 days), but Supabase and the Sheet are gone immediately. Use this for mistakes, not for closing out a finished case.</div>
+    </div>
+  </section>
+
+  <!-- ============ STEP 6 — TEXT ONLY ============ -->
+  <section class="tool" id="s6" style="--accent:#4f46e5;--accent-soft:#eef0fe">
+    <div class="tool-head"><div class="num">6</div><h2>What happens in ClickUp</h2></div>
+    <p class="tool-for">Described here in text — this part lives in your ClickUp workspace, not the portal, so there's nothing on this page to click through</p>
+
+    <div class="card">
+      <h3>Folder &amp; list structure</h3>
+      <ol class="txtsteps">
+        <li class="body">Every active editor gets <b>one Folder</b> in the ClickUp Space, named after them. It's created automatically the first time any task is made for that person — you never create it by hand.</li>
+        <li class="body">Inside each person's Folder are <b>four Lists</b>: <b>KPI</b>, <b>Peer</b>, <b>PIP</b>, and <b>To&#8209;do</b>.</li>
+        <li class="body"><b>To&#8209;do</b> is where a task first lands — it's "things this person needs to fill in": their pending KPI self-review, and their Peer Appraisal prompt listing who they've been assigned to rate.</li>
+        <li class="body"><b>KPI</b>, <b>Peer</b>, and <b>PIP</b> hold <i>results about</i> that person — once a KPI self-review is filed, its task moves from To&#8209;do into the KPI list with the scored PDF attached.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3>Status, at a glance</h3>
+      <ol class="txtsteps">
+        <li class="body">Every task name carries a plain-text status suffix — e.g. <code>· Awaiting supervisor</code>, <code>· Filed ✓</code>, <code>· 1 of 2 done</code> — so status is always readable even if ClickUp's own status field isn't configured the way this system expects.</li>
+        <li class="body">Where possible, the task's real ClickUp status field is <i>also</i> updated to match (best-effort, on top of the name suffix — never instead of it).</li>
+        <li class="body">A Peer Appraisal task's suffix counts completed raters against the assigned pool (e.g. "2 of 3 done") and updates automatically as more peers submit — you never edit this by hand.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3>Notifications</h3>
+      <ol class="txtsteps">
+        <li class="body">Whoever a task is assigned to gets ClickUp's normal notification the moment it's created or reassigned — no separate message needed from you.</li>
+        <li class="body">Filing a KPI result or a pooled Peer scorecard attaches the finished document as a PDF directly on that person's task — open the task in ClickUp to see the same result the portal shows.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ SAMPLES ============ -->
+  <section class="tool" id="samples" style="--accent:#4f46e5;--accent-soft:#eef0fe">
+    <div class="tool-head"><div class="num">★</div><h2>Sample filled forms</h2></div>
+    <p class="tool-for">Full reference documents — every name and score is invented</p>
+    <div class="samples">
+      <a class="sample-card" href="sample-kpi.html">
+        <div class="dot" style="background:#4f46e5"></div>
+        <h3>KPI Scorecard result</h3>
+        <p>A filed quarterly review — category breakdown, self vs. supervisor, focus areas.</p>
+        <div class="go" style="color:#4f46e5">Open sample →</div>
+      </a>
+      <a class="sample-card" href="sample-peer.html">
+        <div class="dot" style="background:#0d9488"></div>
+        <h3>Peer Scorecard result</h3>
+        <p>A pooled peer result — cluster means, per-value distribution, pooled feedback.</p>
+        <div class="go" style="color:#0d9488">Open sample →</div>
+      </a>
+      <a class="sample-card" href="sample-pip.html">
+        <div class="dot" style="background:#b45309"></div>
+        <h3>PIP case, filed</h3>
+        <p>A closed plan — gaps &amp; targets, actions, checkpoints, final verdict.</p>
+        <div class="go" style="color:#b45309">Open sample →</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ CHEAT SHEET ============ -->
+  <section class="tool" id="cheat">
+    <div class="tool-head"><div class="num">✓</div><h2>Quick reference cheat sheet</h2></div>
+    <div style="overflow-x:auto">
+      <table class="cheat">
+        <thead><tr><th>When you…</th><th>Go to</th><th>What happens</th></tr></thead>
+        <tbody>
+          <tr><td>Give someone their KPI self-review task</td><td>Personal links <span class="arr">→</span> Add task in ClickUp</td><td>Task lands in their To&#8209;do list, scoped to the picked quarter</td></tr>
+          <tr><td>Score a case as supervisor</td><td>kpi_scorecard.html <span class="arr">→</span> I'm a supervisor</td><td>Scores independently; official = mean of up to 3 supervisors</td></tr>
+          <tr><td>File the official KPI result</td><td>kpi_scorecard.html <span class="arr">→</span> File to ClickUp</td><td>Result card PDF attaches to their KPI list task</td></tr>
+          <tr><td>Assign a peer rating pair</td><td>Rater assignments <span class="arr">→</span> Add assignment <span class="arr">→</span> Add task</td><td>One ClickUp task, pre-scoped to that pairing — no dropdown for the rater</td></tr>
+          <tr><td>Open a PIP case</td><td>PIP case tracker <span class="arr">→</span> Create case</td><td>Case reserved here only — ClickUp gets nothing until you save content</td></tr>
+          <tr><td>Undo a mis-entry</td><td>Any tracker row <span class="arr">→</span> Remove</td><td>Deletes from Supabase + ClickUp + the Sheet mirror together</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="faq" id="faq">
+    <div class="eyebrow" style="margin-bottom:10px">A few things people ask</div>
+    <details open>
+      <summary>Do I need to create anything in ClickUp by hand?</summary>
+      <p>No. Folders, lists, tasks, statuses, and PDF attachments are all created and updated by the portal. If a person's Folder doesn't exist yet, it's created automatically the first time you make a task for them.</p>
+    </details>
+    <details open>
+      <summary>What if I click Remove by accident?</summary>
+      <p>The ClickUp task lands in the workspace trash and is recoverable there for about 30 days. The Supabase row and Sheet row are deleted immediately and aren't recoverable from the portal — double-check before confirming.</p>
+    </details>
+    <details open>
+      <summary>Why didn't a case show up after I clicked "Add task in ClickUp"?</summary>
+      <p>Check the quarter picker in the Case tracker — the task is scoped to whatever quarter was selected at the moment you clicked. Switch to the right quarter and it'll be there.</p>
+    </details>
+    <details open>
+      <summary>Where do I check the exact rubric wording for a level?</summary>
+      <p>Every form links to "View full rubric" — the master reference table for all six levels, kept in sync with what the forms actually score against.</p>
+    </details>
+  </section>
+
+  <div class="methodnote">
+    <b>A note on the visuals in this guide:</b> the panels above are faithful, live rebuilds of the portal's real components (same layout, same labels, same CSS) rather than pasted-in screenshots — this guide is generated by an AI assistant without a way to save a raster screenshot to a file, so rebuilding the real markup was the more accurate option available. If you'd like actual camera-accurate screenshots swapped in later, drop image files into <code>/assets</code> and point the <code>.shot</code> blocks at them.
+  </div>
+
+  <footer>Planaria Studio · People System — Supervisor &amp; Manager Guide</footer>
+</div>
+</body>
+</html>

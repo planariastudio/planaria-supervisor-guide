@@ -35,6 +35,12 @@ a{color:inherit}
 .badges .b .k{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:2px}
 .badges .b .v{font-size:13.5px;font-weight:650}
 
+.cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;text-decoration:none;color:#fff;background:linear-gradient(135deg,#4f46e5,#3730a3);border-radius:14px;padding:20px 26px;margin:1.8rem 0 2.6rem;box-shadow:0 10px 30px rgba(79,70,229,.28);transition:transform .15s,box-shadow .15s}
+.cta:hover{transform:translateY(-1px);box-shadow:0 14px 36px rgba(79,70,229,.36)}
+.cta .ct{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.cta .cs{font-size:13px;color:rgba(255,255,255,.82);margin-top:3px}
+.cta .cgo{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;background:rgba(255,255,255,.14);padding:11px 18px;border-radius:9px;white-space:nowrap}
+
 /* ===== nav ===== */
 .nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--canvas) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;gap:3px;overflow-x:auto;padding:10px 20px}
@@ -170,6 +176,11 @@ footer{padding:2.4rem 0 3rem;color:var(--muted);font-size:12.5px;text-align:cent
       <div class="b"><div class="k">Instruments</div><div class="v">KPI · Peer · PIP</div></div>
     </div>
   </header>
+
+  <a class="cta" href="https://planariastudio.github.io/planaria-people-system/links_admin.html" target="_blank" rel="noopener">
+    <div><div class="ct">Open the admin portal</div><div class="cs">Where every KPI, Peer, and PIP task starts</div></div>
+    <div class="cgo">Open portal ↗</div>
+  </a>
 
   <div class="toc">
     <div class="k">Table of contents</div>

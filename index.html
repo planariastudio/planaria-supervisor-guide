@@ -157,8 +157,9 @@ footer{padding:2.4rem 0 3rem;color:var(--muted);font-size:12.5px;text-align:cent
   <a href="#s2">2 · Score &amp; file</a>
   <a href="#s3">3 · Peer setup</a>
   <a href="#s4">4 · PIP cases</a>
-  <a href="#s5">5 · Removing a case</a>
-  <a href="#s6">6 · Inside GoodDay</a>
+  <a href="#s5">5 · Quarterly reports</a>
+  <a href="#s6">6 · Removing a case</a>
+  <a href="#s7">7 · Inside GoodDay</a>
   <a href="#samples">Sample forms</a>
   <a href="#cheat">Cheat sheet</a>
   <a href="#faq">FAQ</a>
@@ -169,7 +170,7 @@ footer{padding:2.4rem 0 3rem;color:var(--muted);font-size:12.5px;text-align:cent
     <div class="brand"><img class="lg-b" src="assets/logo-full-black.png" alt="Planaria Studio"><img class="lg-w" src="assets/logo-full-white.png" alt="Planaria Studio"></div>
     <div class="eyebrow">📋 Supervisor &amp; Manager Handbook</div>
     <h1>People System — Portal Guide</h1>
-    <p class="lede">This portal is where every KPI, Peer Appraisal, and PIP task starts. Step-by-step instructions for handing out links, scoring, tracking, and removing cases — from opening the page to what shows up in GoodDay.</p>
+    <p class="lede">This portal is where every KPI, Peer Appraisal, and PIP task starts. Step-by-step instructions for handing out links, scoring, tracking, publishing the quarterly report and removing cases — from opening the page to what shows up in GoodDay.</p>
     <div class="badges">
       <div class="b"><div class="k">Audience</div><div class="v">Supervisors · Managers</div></div>
       <div class="b"><div class="k">Covers</div><div class="v">Admin Portal · GoodDay</div></div>
@@ -177,7 +178,7 @@ footer{padding:2.4rem 0 3rem;color:var(--muted);font-size:12.5px;text-align:cent
     </div>
   </header>
 
-  <a class="cta" href="https://planariastudio.github.io/planaria-people-system/links_admin.html" target="_blank" rel="noopener">
+  <a class="cta" href="https://planaria-people-worker.planariastudio.workers.dev/links_admin.html" target="_blank" rel="noopener">
     <div><div class="ct">Open the admin portal</div><div class="cs">Where every KPI, Peer, and PIP task starts</div></div>
     <div class="cgo">Open portal ↗</div>
   </a>
@@ -189,8 +190,9 @@ footer{padding:2.4rem 0 3rem;color:var(--muted);font-size:12.5px;text-align:cent
       <li><a href="#s2">Track and score KPI cases</a></li>
       <li><a href="#s3">Set up Peer Appraisal assignments</a></li>
       <li><a href="#s4">Create and manage PIP cases</a></li>
-      <li><a href="#s5">Removing a case (cascade delete)</a></li>
-      <li><a href="#s6">What happens in GoodDay</a></li>
+      <li><a href="#s5">Publish the quarterly report</a></li>
+      <li><a href="#s6">Removing a case (cascade delete)</a></li>
+      <li><a href="#s7">What happens in GoodDay</a></li>
       <li><a href="#samples">Sample filled forms</a></li>
       <li><a href="#cheat">Quick reference cheat sheet</a></li>
       <li><a href="#faq">FAQ</a></li>
@@ -204,11 +206,12 @@ footer{padding:2.4rem 0 3rem;color:var(--muted);font-size:12.5px;text-align:cent
 
     <div class="card">
       <h3>Open the portal <span class="kicker req">Required</span></h3>
-      <p class="lede">The admin portal isn't linked from anywhere — it's unlisted, and the URL itself is the access control. Bookmark it.</p>
+      <p class="lede">The portal is embedded in GoodDay, in the <b>People › Admin</b> project. You can also open it in a browser with the button above. Either way it asks for the admin key once, then remembers it in that browser.</p>
       <ol class="steps">
-        <li>Open <b>links_admin.html</b> — every roster name loads automatically with their personal KPI link already generated.</li>
+        <li>Open the portal — every roster name loads automatically with their personal KPI link already generated.</li>
         <li>Each link is reusable forever for that person's self-review — opening it locks the form to just them.</li>
       </ol>
+      <div class="callout info"><b>Who is on the roster</b> comes from the People System Sheet. Someone who has left is switched off there, and they drop out of every list in the portal.</div>
     </div>
 
     <div class="card">
@@ -228,7 +231,7 @@ footer{padding:2.4rem 0 3rem;color:var(--muted);font-size:12.5px;text-align:cent
         </div>
         <div class="shot-cap">Personal links table — every active roster name, one row each</div>
       </div>
-      <div class="pin-note"><div class="n">1</div>Click once per person, per quarter. A real GoodDay task is created in their own project with the link attached, and because it is assigned to them it shows up in their <b>My Work</b> straight away — this is the only place that link is ever discoverable, nobody sees it unless they open the task.</div>
+      <div class="pin-note"><div class="n">1</div>Click once per person, per quarter. A real GoodDay task is created in their own folder with the link attached. It is assigned to them, so it shows up in their <b>My Work</b> straight away and GoodDay flags them to act. The open self-review also shows on their <b>My performance</b> page.</div>
       <div class="callout ok" style="margin-top:12px"><b>Clicking again is safe.</b> If a task already exists for that person + quarter, the button reuses it instead of creating a duplicate case.</div>
     </div>
   </section>
@@ -262,16 +265,16 @@ footer{padding:2.4rem 0 3rem;color:var(--muted);font-size:12.5px;text-align:cent
 
     <div class="card">
       <h3>Score it as a supervisor <span class="kicker act">Action required</span></h3>
-      <p class="lede">Open the same case link the editor used (or click through from the GoodDay task) — the form recognizes you as staff once you switch roles on it.</p>
+      <p class="lede">When the editor locks their self-review, the task changes to <b>Awaiting supervisor</b> and GoodDay flags the supervisor. Don't use the editor's personal link — it only opens their side. Open the KPI Scorecard with the button below instead.</p>
       <ol class="steps">
-        <li>On the form, choose <b>I'm a supervisor</b> and enter the supervisor password.</li>
+        <li>The page opens on <b>Supervisor access</b>. Enter the supervisor password. That browser tab remembers it until you close it.</li>
         <li>Pick the editor and quarter. The case only loads once the editor has <b>locked</b> their self-review — otherwise you'll see a wait notice.</li>
         <li>Rate each metric independently — you won't see other supervisors' scores until you submit yours.</li>
         <li>Submit. Up to <b>3 supervisors</b> can score the same case; the official score is the mean of everyone who submitted.</li>
         <li>Any one supervisor can then <b>file the result</b> — this produces the final result card (see the sample under "Sample filled forms" below) and attaches it as a PDF to the person's KPI task.</li>
       </ol>
       <div class="callout warn"><b>Password-gated on purpose</b> — so an editor can never land on the scoring screen meant for someone else, even by mistake.</div>
-      <a class="cta" href="https://planariastudio.github.io/planaria-people-system/kpi_scorecard.html" target="_blank" rel="noopener" style="margin:14px 0 0">
+      <a class="cta" href="https://planaria-people-worker.planariastudio.workers.dev/kpi_scorecard.html" target="_blank" rel="noopener" style="margin:14px 0 0">
         <div><div class="ct">Open KPI Scorecard</div><div class="cs">Score a case as supervisor</div></div>
         <div class="cgo">Open form ↗</div>
       </a>
@@ -321,8 +324,13 @@ footer{padding:2.4rem 0 3rem;color:var(--muted);font-size:12.5px;text-align:cent
 
     <div class="card">
       <h3>What the rater sees</h3>
-      <p class="lede">A task in their <b>My Work</b>, worded for exactly who they're rating. Opening it drops them straight into the rating questions — there's no dropdown to fill in first.</p>
+      <p class="lede">A task in their <b>My Work</b>, worded for exactly who they're rating. Opening it drops them straight into the rating questions — there's no dropdown to fill in first. The same list is on the <b>My Peer</b> tab of their My performance page.</p>
       <div class="callout ok"><b>Anonymous by design.</b> A pooled result only unlocks once at least two peers have rated the same person in the same cycle, so a single rating can never be traced back to its author.</div>
+    </div>
+
+    <div class="card">
+      <h3>Watch the results come in</h3>
+      <p class="lede">Below the assignments, <b>Pooled scorecards</b> shows how many raters are in for each person this cycle. Once two or more have rated someone, a Peer Scorecard task appears in that person's folder with the PDF, and it updates as more ratings arrive. When everyone assigned has rated them, a final PDF is added.</p>
     </div>
   </section>
 
@@ -343,7 +351,7 @@ footer{padding:2.4rem 0 3rem;color:var(--muted);font-size:12.5px;text-align:cent
         </div>
         <div class="shot-cap">PIP Case tracker — editor picker + Create case</div>
       </div>
-      <div class="pin-note"><div class="n">1</div>This only reserves the case and opens the form — nothing appears in GoodDay until you actually save real content in it.</div>
+      <div class="pin-note"><div class="n">1</div>This only reserves the case and opens the form — nothing appears in GoodDay until you actually save real content in it. The first save creates a PIP task in the editor's folder and GoodDay flags the supervisor.</div>
     </div>
 
     <div class="card">
@@ -355,13 +363,32 @@ footer{padding:2.4rem 0 3rem;color:var(--muted);font-size:12.5px;text-align:cent
         <li><b>Checkpoints:</b> dated check-ins auto-fill from the start date — log on-track status as you go.</li>
         <li><b>Outcome:</b> the verdict (Pass / Not Met) calculates itself once scores are in — pick the matching result and write the summary, then <b>File verdict</b> to close the case for good.</li>
       </ol>
-      <div class="callout warn"><b>Save progress</b> any time with the same case link — <b>File verdict</b> is final and only happens once.</div>
+      <div class="callout warn"><span><b>Save progress</b> any time with the same case link — <b>File verdict</b> is final and only happens once. Every save adds a fresh PDF to the task, so the latest one is always current.</span></div>
+      <div class="callout info" style="margin-top:10px"><span>The editor can see where their plan stands on the <b>My PIP</b> tab of their My performance page. They can't edit it.</span></div>
     </div>
   </section>
 
-  <!-- ============ STEP 5 ============ -->
-  <section class="tool" id="s5" style="--accent:#c4381d;--accent-soft:#fbeae5">
-    <div class="tool-head"><div class="num">5</div><h2>Removing a case</h2></div>
+  <!-- ============ STEP 5 — QUARTERLY REPORT ============ -->
+  <section class="tool" id="s5" style="--accent:#4f46e5;--accent-soft:#eef0fe">
+    <div class="tool-head"><div class="num">5</div><h2>Publish the quarterly report</h2></div>
+    <p class="tool-for">Portal · Quarterly reports</p>
+
+    <div class="card">
+      <h3>One report per person, per quarter <span class="kicker act">Action required</span></h3>
+      <p class="lede">At the end of the quarter, once KPIs are filed, publish each person's report. It puts their KPI scorecard, their pooled peer result (if two or more people rated them) and any performance plan into one PDF, with a one-page summary on top.</p>
+      <ol class="steps">
+        <li>In <b>Quarterly reports</b>, pick the quarter and year. Each person shows their KPI and peer status for it.</li>
+        <li>Click <b>Publish</b> on a row, or <b>Publish all that are ready</b> to do everyone whose KPI is filed. Someone whose KPI isn't filed yet can't be published.</li>
+        <li>Each person gets a task in their own folder, "Quarterly report · Name · Q4 2026", assigned to them, with the PDF attached.</li>
+        <li>If something changes after you publish, click <b>Publish again</b>. It adds a new dated PDF to the same task instead of making a second one.</li>
+      </ol>
+      <div class="callout info"><span><b>Editors can also get it themselves.</b> As soon as their KPI is filed, the quarter shows on the <b>Reports</b> tab of their My performance page, with <b>Open report</b> and <b>Download PDF</b>. Publishing puts the copy into GoodDay for the record.</span></div>
+    </div>
+  </section>
+
+  <!-- ============ STEP 6 ============ -->
+  <section class="tool" id="s6" style="--accent:#c4381d;--accent-soft:#fbeae5">
+    <div class="tool-head"><div class="num">6</div><h2>Removing a case</h2></div>
     <p class="tool-for">Portal · Any tracker table</p>
 
     <div class="card">
@@ -378,21 +405,23 @@ footer{padding:2.4rem 0 3rem;color:var(--muted);font-size:12.5px;text-align:cent
         </div>
         <div class="shot-cap">Every tracker (KPI, PIP, Peer assignments) has the same Remove button</div>
       </div>
-      <div class="pin-note"><div class="n">1</div>Clicking it deletes the case from <b>Supabase</b>, deletes the matching <b>GoodDay task</b>, and deletes the matching row in the <b>Sheet mirror</b> — in that order, and it tells you plainly if any one of those three didn't go through instead of pretending it worked.</div>
+      <div class="pin-note"><div class="n">1</div>Clicking it deletes the case from <b>Supabase</b>, deletes the matching <b>GoodDay task</b>, and deletes the matching row in the <b>Sheet mirror</b> — in that order, and it tells you plainly if any one of those three didn't go through instead of pretending it worked. It asks you to confirm first, in a box on the page itself.</div>
       <div class="callout warn"><b>Treat Remove as permanent.</b> The Supabase row and the Sheet row are gone the moment you confirm, and nothing in the portal can bring any of the three back. If GoodDay itself keeps a deleted task anywhere, that is the only possible recovery and it is outside this system. Use Remove for a genuine mis-entry, not for closing out finished work.</div>
     </div>
   </section>
 
-  <!-- ============ STEP 6 — TEXT ONLY ============ -->
-  <section class="tool" id="s6" style="--accent:#4f46e5;--accent-soft:#eef0fe">
-    <div class="tool-head"><div class="num">6</div><h2>What happens in GoodDay</h2></div>
+  <!-- ============ STEP 7 — TEXT ONLY ============ -->
+  <section class="tool" id="s7" style="--accent:#4f46e5;--accent-soft:#eef0fe">
+    <div class="tool-head"><div class="num">7</div><h2>What happens in GoodDay</h2></div>
     <p class="tool-for">Described here in text — this part lives in your GoodDay workspace, not the portal, so there's nothing on this page to click through</p>
 
     <div class="card">
       <h3>Project structure</h3>
       <ol class="txtsteps">
-        <li class="body">Every active editor gets <b>one project</b> in GoodDay, named after them, under <b>People &rsaquo; Performance Records</b>. Projects are set up from the roster ahead of time, and one is created automatically if somebody has joined since — you never make one by hand.</li>
-        <li class="body">Inside that project, the three instruments are told apart by <b>task type</b> — <b>KPI Scorecard</b>, <b>Peer Appraisal</b>, <b>PIP</b> — rather than by separate lists. One place per person, three kinds of record in it.</li>
+        <li class="body">Every active editor gets <b>one folder</b> in GoodDay, named after them, under <b>People &rsaquo; Performance Records</b>. If somebody new joins, their folder is created automatically the first time you make a task for them.</li>
+        <li class="body"><b>Each folder is private to its owner.</b> Only that person and management are members, so editors never see each other's records. The first tab is <b>My performance</b>, the person's own page with My KPI, My Peer, My PIP and Reports.</li>
+        <li class="body">Inside the folder, records are told apart by <b>task type</b> — <b>KPI Scorecard</b>, <b>Peer Appraisal</b>, <b>PIP</b> — plus one quarterly report task per quarter. One place per person, every record in it.</li>
+        <li class="body">Leavers' folders move to <b>People &rsaquo; Past editors</b>. Their records stay; they just drop off the roster.</li>
         <li class="body"><b>There is no To&#8209;do list, and that is deliberate.</b> In ClickUp a To&#8209;do list existed only to make a task show up in the person's own queue. GoodDay does that by itself: a task assigned to someone is already in their <b>My Work</b>. A pending KPI self-review appears there the moment you create it.</li>
         <li class="body">A filed result stays in the project it started in. What changes is its status and the document attached to it, not where it lives — so nothing is ever moved between lists and nothing can be stranded mid-move.</li>
       </ol>
@@ -403,7 +432,7 @@ footer{padding:2.4rem 0 3rem;color:var(--muted);font-size:12.5px;text-align:cent
       <ol class="txtsteps">
         <li class="body">Every task name carries a plain-text status suffix — e.g. <code>· Awaiting supervisor</code>, <code>· Filed ✓</code>, <code>· 1 of 2 done</code> — so status is readable straight from the task list, without opening anything.</li>
         <li class="body">The task's real GoodDay status is set to match as well, and the explanation of <i>why</i> it changed goes across in the same action — so the status and its reason arrive together instead of as two separate events.</li>
-        <li class="body">A Peer Appraisal task's suffix counts completed raters against the assigned pool (e.g. "2 of 3 done") and updates automatically as more peers submit — you never edit this by hand.</li>
+        <li class="body">A rater's Peer Appraisal task is marked <code>· Done ✓</code> when they submit. The pooled Peer Scorecard about a person stays in progress until everyone assigned to rate them has submitted, then completes — you never edit this by hand.</li>
       </ol>
     </div>
 
@@ -411,6 +440,7 @@ footer{padding:2.4rem 0 3rem;color:var(--muted);font-size:12.5px;text-align:cent
       <h3>Notifications &amp; attached documents</h3>
       <ol class="txtsteps">
         <li class="body">Whoever a task is assigned to gets GoodDay's normal notification the moment it's created or reassigned — no separate message from you, and nothing to set up per person.</li>
+        <li class="body">GoodDay also moves the <b>action required</b> flag to whoever is next: the editor when their KPI self-review or a peer rating is created, the supervisor when a self-review is locked and when a PIP is opened, and nobody once a KPI is filed.</li>
         <li class="body">Filing a KPI result or a pooled Peer scorecard posts the finished document as a PDF <b>into that task's comment thread</b> — open the task in GoodDay to see the same result the portal shows.</li>
         <li class="body">Because each document is its own comment, re-filing does not overwrite the last one. Every version stays in the thread with its own date, so a case reads in order from start to finish.</li>
       </ol>
@@ -451,10 +481,11 @@ footer{padding:2.4rem 0 3rem;color:var(--muted);font-size:12.5px;text-align:cent
         <thead><tr><th>When you…</th><th>Go to</th><th>What happens</th></tr></thead>
         <tbody>
           <tr><td>Give someone their KPI self-review task</td><td>Personal links <span class="arr">→</span> Add task</td><td>Task appears in their My Work, scoped to the picked quarter</td></tr>
-          <tr><td>Score a case as supervisor</td><td>kpi_scorecard.html <span class="arr">→</span> I'm a supervisor</td><td>Scores independently; official = mean of up to 3 supervisors</td></tr>
+          <tr><td>Score a case as supervisor</td><td>kpi_scorecard.html <span class="arr">→</span> supervisor password</td><td>Scores independently; official = mean of up to 3 supervisors</td></tr>
           <tr><td>File the official KPI result</td><td>kpi_scorecard.html <span class="arr">→</span> File result</td><td>Result card PDF posts into the task's comment thread</td></tr>
           <tr><td>Assign a peer rating pair</td><td>Rater assignments <span class="arr">→</span> Add assignment <span class="arr">→</span> Add task</td><td>One GoodDay task, pre-scoped to that pairing — no dropdown for the rater</td></tr>
           <tr><td>Open a PIP case</td><td>PIP case tracker <span class="arr">→</span> Create case</td><td>Case reserved here only — GoodDay gets nothing until you save content</td></tr>
+          <tr><td>Hand out the quarter's reports</td><td>Quarterly reports <span class="arr">→</span> Publish</td><td>One task per person in their folder, with the combined PDF</td></tr>
           <tr><td>Undo a mis-entry</td><td>Any tracker row <span class="arr">→</span> Remove</td><td>Deletes from Supabase + GoodDay + the Sheet mirror together</td></tr>
         </tbody>
       </table>
@@ -466,7 +497,11 @@ footer{padding:2.4rem 0 3rem;color:var(--muted);font-size:12.5px;text-align:cent
     <div class="eyebrow" style="margin-bottom:10px">A few things people ask</div>
     <details open>
       <summary>Do I need to create anything in GoodDay by hand?</summary>
-      <p>No. Projects, tasks, statuses, and PDF attachments are all created and updated by the portal. If a person's project doesn't exist yet, it's created automatically the first time you make a task for them.</p>
+      <p>Tasks, statuses and PDF attachments, no — the portal does those. If a person's folder doesn't exist yet, it's created automatically the first time you make a task for them.</p>
+    </details>
+    <details open>
+      <summary>Someone new joined. What do I set up by hand?</summary>
+      <p>Two things, once, by a GoodDay admin. Add the person to their own folder (Standard access) so they can open it, and add the <b>My performance</b> tab to it, pointing at their personal portal link. Then check from their account that they see their own folder and nobody else's.</p>
     </details>
     <details open>
       <summary>Where did the To&#8209;do list go?</summary>

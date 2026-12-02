@@ -253,7 +253,7 @@ footer{padding:2.4rem 0 3rem;color:var(--muted);font-size:12.5px;text-align:cent
           <table class="mock-table">
             <thead><tr><th>Editor</th><th>Level</th><th>Self-review</th><th>Supervisor</th><th>Official KPI</th></tr></thead>
             <tbody>
-              <tr><td><b>Jamie Rivera</b></td><td>Senior</td><td><span class="mock-status done">✓ Locked</span></td><td><span class="mock-status pending">1 of 2</span></td><td>—</td></tr>
+              <tr><td><b>Jamie Rivera</b></td><td>Senior</td><td><span class="mock-status done">✓ Locked</span></td><td><span class="mock-status pending">Awaiting</span></td><td>—</td></tr>
               <tr><td><b>Morgan Alvarez</b></td><td>Associate</td><td><span class="mock-status pending">Not started</span></td><td><span class="mock-status pending">—</span></td><td>—</td></tr>
             </tbody>
           </table>
@@ -267,11 +267,11 @@ footer{padding:2.4rem 0 3rem;color:var(--muted);font-size:12.5px;text-align:cent
       <h3>Score it as a supervisor <span class="kicker act">Action required</span></h3>
       <p class="lede">When the editor locks their self-review, the task changes to <b>Awaiting supervisor</b> and GoodDay flags the supervisor. Don't use the editor's personal link — it only opens their side. Open the KPI Scorecard with the button below instead.</p>
       <ol class="steps">
-        <li>The page opens on <b>Supervisor access</b>. Enter the supervisor password. That browser tab remembers it until you close it.</li>
+        <li>The page opens on <b>Supervisor access</b>. Enter the supervisor password. That browser remembers it for 12 hours, in every tab and on the PIP form too. If the password has been changed since, the page simply asks again.</li>
         <li>Pick the editor and quarter. The case only loads once the editor has <b>locked</b> their self-review — otherwise you'll see a wait notice.</li>
-        <li>Rate each metric independently — you won't see other supervisors' scores until you submit yours.</li>
-        <li>Submit. Up to <b>3 supervisors</b> can score the same case; the official score is the mean of everyone who submitted.</li>
-        <li>Any one supervisor can then <b>file the result</b> — this produces the final result card (see the sample under "Sample filled forms" below) and attaches it as a PDF to the person's KPI task.</li>
+        <li>Score each metric against the editor's level, with the editor's own answers shown beside yours. Respond to their focus areas and write your assessment.</li>
+        <li>The last step shows the result card. Press <b>File result</b>. One supervisor scores and files each case, and that score is the official KPI.</li>
+        <li>Filing attaches the result as a PDF to the person's KPI task (see the sample under "Sample filled forms" below), marks the task <b>Filed</b> and GoodDay tells the editor.</li>
       </ol>
       <div class="callout warn"><b>Password-gated on purpose</b> — so an editor can never land on the scoring screen meant for someone else, even by mistake.</div>
       <a class="cta" href="https://planaria-people-worker.planariastudio.workers.dev/kpi_scorecard.html" target="_blank" rel="noopener" style="margin:14px 0 0">
@@ -325,12 +325,12 @@ footer{padding:2.4rem 0 3rem;color:var(--muted);font-size:12.5px;text-align:cent
     <div class="card">
       <h3>What the rater sees</h3>
       <p class="lede">A task in their <b>My Work</b>, worded for exactly who they're rating. Opening it drops them straight into the rating questions — there's no dropdown to fill in first. The same list is on the <b>My Peer</b> tab of their My performance page.</p>
-      <div class="callout ok"><b>Anonymous by design.</b> A pooled result only unlocks once at least two peers have rated the same person in the same cycle, so a single rating can never be traced back to its author.</div>
+      <div class="callout ok"><span><b>Anonymous by design.</b> Nobody sees a result until at least two peers have rated the same person in the same cycle. The Peer Scorecard task is only posted once everyone assigned has rated, so no single rating can be worked out from it.</span></div>
     </div>
 
     <div class="card">
       <h3>Watch the results come in</h3>
-      <p class="lede">Below the assignments, <b>Pooled scorecards</b> shows how many raters are in for each person this cycle. Once two or more have rated someone, a Peer Scorecard task appears in that person's folder with the PDF, and it updates as more ratings arrive. When everyone assigned has rated them, a final PDF is added.</p>
+      <p class="lede">Below the assignments, <b>Pooled scorecards</b> shows how many raters are in for each person this cycle. When everyone assigned to rate a person has rated them, a Peer Scorecard task with the PDF appears in that person's folder. It is posted once, not after every rating. If someone never rates, no task appears; you can still see the pooled numbers here once two have rated, and so can the person on their My Peer tab.</p>
     </div>
   </section>
 
@@ -430,9 +430,9 @@ footer{padding:2.4rem 0 3rem;color:var(--muted);font-size:12.5px;text-align:cent
     <div class="card">
       <h3>Status, at a glance</h3>
       <ol class="txtsteps">
-        <li class="body">Every task name carries a plain-text status suffix — e.g. <code>· Awaiting supervisor</code>, <code>· Filed ✓</code>, <code>· 1 of 2 done</code> — so status is readable straight from the task list, without opening anything.</li>
+        <li class="body">Every task name carries a plain-text status suffix — e.g. <code>· Awaiting supervisor</code>, <code>· Filed ✓</code>, <code>· Done ✓</code> — so status is readable straight from the task list, without opening anything.</li>
         <li class="body">The task's real GoodDay status is set to match as well, and the explanation of <i>why</i> it changed goes across in the same action — so the status and its reason arrive together instead of as two separate events.</li>
-        <li class="body">A rater's Peer Appraisal task is marked <code>· Done ✓</code> when they submit. The pooled Peer Scorecard about a person stays in progress until everyone assigned to rate them has submitted, then completes — you never edit this by hand.</li>
+        <li class="body">A rater's Peer Appraisal task is marked <code>· Done ✓</code> when they submit. Their task also closes, so it leaves their My Work. The Peer Scorecard about a person is only created once everyone assigned to rate them has submitted — you never edit this by hand.</li>
       </ol>
     </div>
 
@@ -481,7 +481,7 @@ footer{padding:2.4rem 0 3rem;color:var(--muted);font-size:12.5px;text-align:cent
         <thead><tr><th>When you…</th><th>Go to</th><th>What happens</th></tr></thead>
         <tbody>
           <tr><td>Give someone their KPI self-review task</td><td>Personal links <span class="arr">→</span> Add task</td><td>Task appears in their My Work, scoped to the picked quarter</td></tr>
-          <tr><td>Score a case as supervisor</td><td>kpi_scorecard.html <span class="arr">→</span> supervisor password</td><td>Scores independently; official = mean of up to 3 supervisors</td></tr>
+          <tr><td>Score a case as supervisor</td><td>kpi_scorecard.html <span class="arr">→</span> supervisor password</td><td>One supervisor scores and files; that score is the official KPI</td></tr>
           <tr><td>File the official KPI result</td><td>kpi_scorecard.html <span class="arr">→</span> File result</td><td>Result card PDF posts into the task's comment thread</td></tr>
           <tr><td>Assign a peer rating pair</td><td>Rater assignments <span class="arr">→</span> Add assignment <span class="arr">→</span> Add task</td><td>One GoodDay task, pre-scoped to that pairing — no dropdown for the rater</td></tr>
           <tr><td>Open a PIP case</td><td>PIP case tracker <span class="arr">→</span> Create case</td><td>Case reserved here only — GoodDay gets nothing until you save content</td></tr>

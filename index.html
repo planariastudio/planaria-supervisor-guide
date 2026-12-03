@@ -13,10 +13,6 @@
   --lo:#e0603b;--mid:#e3a008;--mid-ink:#b45309;--hi:#2f9e7e;
   --flag:#c4381d;
 }
-@media (prefers-color-scheme: dark){
-  :root{--canvas:#111214;--card:#1a1b1e;--ink:#eef0f2;--muted:#9aa1ab;--line:#2b2d31;
-    --kpi-soft:#20213a;--peer-soft:#122726;--pip-soft:#2a1f14;}
-}
 *{box-sizing:border-box}
 body{margin:0;background:var(--canvas);color:var(--ink);font-family:Inter,-apple-system,"Segoe UI",Roboto,system-ui,sans-serif;font-size:15.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
 .wrap{max-width:900px;margin:0 auto;padding:0 20px}
@@ -27,7 +23,6 @@ a{color:inherit}
 .brand{display:flex;align-items:center;margin-bottom:1.4rem}
 .brand img{height:30px;width:auto;display:block}
 .brand .lg-w{display:none}
-@media (prefers-color-scheme: dark){.brand .lg-b{display:none}.brand .lg-w{display:block}}
 .eyebrow{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--kpi)}
 .masthead h1{margin:.5rem 0 .6rem;font-size:30px;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
 .masthead p.lede{margin:0;color:var(--muted);font-size:15.5px;max-width:64ch}
@@ -82,11 +77,6 @@ section.tool:last-of-type{border-bottom:none;padding-bottom:0}
 .callout.warn{background:#fdf3e8;color:#7c4a06}
 .callout.ok{background:#e6f6f0;color:#0f5c40}
 .callout b{font-weight:700}
-@media (prefers-color-scheme: dark){
-  .callout.info{background:#20213a;color:#c7c3ff}
-  .callout.warn{background:#2a1f14;color:#f0c98a}
-  .callout.ok{background:#123227;color:#8fe0bf}
-}
 
 /* ===== mockups (real HTML rebuilds of the actual portal, not raster screenshots — see note) ===== */
 .shot{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:14px 0;background:#fff;color:#17191d}
